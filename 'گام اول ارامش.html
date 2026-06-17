@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>پرسشنامه سلامت عمومی GHQ-28</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tahoma', 'System UI', sans-serif;
+            background: linear-gradient(145deg, #f0f4fe 0%, #d9e6f2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 48px;
+            box-shadow: 0 30px 50px rgba(0, 20, 40, 0.15);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        /* هدر */
+        .header {
+            background: linear-gradient(135deg, #1d3b5c, #2a5f7a);
+            padding: 30px 24px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(4px);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-top: 12px;
+        }
+
+        /* محتوای اصلی */
+        .main {
+            padding: 24px 28px 30px;
+        }
+
+        /* صفحه شروع (راهنما + ثبت اطلاعات) */
+        .start-screen {
+            display: block;
+        }
+
+        .start-screen .guide {
+            background: #eef5fa;
+            border-radius: 24px;
+            padding: 18px 22px;
+            margin-bottom: 24px;
+            text-align: right;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .start-screen .guide strong {
+            color: #1d3b5c;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #1d3b5c;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #dbe4ed;
+            border-radius: 30px;
+            font-size: 1rem;
+            background: #fafcff;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #2a5f7a;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(42, 95, 122, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, #2a5f7a, #1d3b5c);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: scale(0.98);
+            box-shadow: 0 8px 20px rgba(26, 67, 113, 0.25);
+        }
+
+        /* بخش سوالات (پس از شروع) */
+        .quiz-screen {
+            display: none;
+        }
+
+        .question-card {
+            background: #f8fbff;
+            border-radius: 32px;
+            padding: 24px 22px;
+            border: 1px solid #e6edf6;
+            margin-bottom: 24px;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #0b2a3b;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+        }
+
+        .option {
+            flex: 1;
+            min-width: 80px;
+            background: white;
+            border: 2px solid #dbe4ed;
+            border-radius: 50px;
+            text-align: center;
+            transition: 0.15s;
+        }
+
+        .option input {
+            display: none;
+        }
+
+        .option label {
+            display: block;
+            padding: 12px 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1f3b4f;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: 0.15s;
+        }
+
+        .option input:checked + label {
+            background: #2a5f7a;
+            color: white;
+            border-color: #2a5f7a;
+            box-shadow: 0 4px 12px rgba(42, 95, 122, 0.25);
+        }
+
+        .option:hover label {
+            background: #e4edf6;
+        }
+
+        .progress-bar {
+            background: #e4edf6;
+            border-radius: 30px;
+            height: 10px;
+            margin: 10px 0 6px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #2a5f7a, #6fa3c7);
+            height: 10px;
+            border-radius: 30px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .counter {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #3d5f78;
+            margin-bottom: 18px;
+        }
+
+        /* نتیجه */
+        .result-box {
+            display: none;
+            background: #f2f9fc;
+            border-radius: 32px;
+            padding: 24px 22px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #1d3b5c;
+        }
+
+        .result-message {
+            font-size: 1.1rem;
+            margin: 16px 0;
+            padding: 14px;
+            background: white;
+            border-radius: 24px;
+            line-height: 1.7;
+            text-align: right;
+        }
+
+        .result-message .positive {
+            color: #1d7a4f;
+            font-weight: 600;
+        }
+
+        .result-message .motivation {
+            color: #b45f2a;
+            font-weight: 500;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            background: #25d366;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1rem;
+            margin: 12px 0 6px;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1ebe5a;
+            transform: scale(0.97);
+        }
+
+        .restart-btn {
+            background: #dbe4ed;
+            color: #1d3b5c;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #7a94aa;
+            padding: 16px 0 8px;
+            border-top: 1px solid #e4edf6;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 550px) {
+            .header h1 { font-size: 1.4rem; }
+            .question-text { font-size: 1rem; }
+            .option label { font-size: 0.7rem; padding: 10px 4px; }
+            .option { min-width: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="appContainer">
+
+    <!-- هدر -->
+    <div class="header">
+        <h1>🧠 پرسشنامه سلامت عمومی</h1>
+        <p>نسخه استاندارد GHQ-28 | دکتر محمد امیری کاکلکی</p>
+        <div class="badge">⏱ حدود ۵ دقیقه | پاسخ‌ها بر اساس یک ماه گذشته</div>
+    </div>
+
+    <div class="main">
+
+        <!-- ========== صفحه شروع ========== -->
+        <div id="startScreen" class="start-screen">
+            <div class="guide">
+                <strong>📋 راهنمای تکمیل</strong><br>
+                ✅ لطفاً به هر سوال با در نظر گرفتن <strong>طی یک ماه گذشته</strong> پاسخ دهید.<br>
+                ✅ پس از انتخاب هر گزینه، <strong>به‌طور خودکار</strong> سوال بعدی نمایش داده می‌شود.<br>
+                ✅ در پایان، نمره شما به همراه <strong>جملات انگیزشی و راهنمایی</strong> ارائه می‌شود.<br>
+                ✅ اطلاعات شما فقط برای ارسال نتیجه به واتساپ استفاده می‌شود.
+            </div>
+
+            <div class="form-group">
+                <label>👤 نام و نام خانوادگی</label>
+                <input type="text" id="userName" placeholder="مثال: سارا حسینی">
+            </div>
+            <div class="form-group">
+                <label>📱 شماره موبایل (برای دریافت نتیجه)</label>
+                <input type="tel" id="userPhone" placeholder="مثال: ۰۹۱۲۳۴۵۶۷۸۹">
+            </div>
+            <button class="btn-primary" id="startBtn">✅ شروع پرسشنامه</button>
+        </div>
+
+        <!-- ========== صفحه سوالات ========== -->
+        <div id="quizScreen" class="quiz-screen">
+            <div id="questionContainer"></div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="counter" id="counterText"></div>
+
+            <!-- دکمه‌های راهنمایی و مشاوره (اختیاری) -->
+            <div style="display: flex; gap: 12px; justify-content: center; margin: 20px 0 10px; flex-wrap: wrap;">
+                <button id="guidanceBtn" style="background:#f5a623; color:white; border:none; padding:10px 22px; border-radius:40px; font-weight:600; cursor:pointer;">🧭 درخواست راهنمایی</button>
+                <button id="consultBtn" style="background:#6c9b3e; color:white; border:none; padding:10px 22px; border-radius:40px; font-weight:600; cursor:pointer;">🎯 درخواست مشاوره</button>
+            </div>
+        </div>
+
+        <!-- ========== نتیجه ========== -->
+        <div id="resultBox" class="result-box">
+            <div class="result-score" id="finalScore">--</div>
+            <div style="font-weight:500; margin-bottom:6px;">نمره کلی GHQ-28 (۰ تا ۸۴)</div>
+            <div class="result-message" id="resultMessage"></div>
+            <a id="whatsappLink" class="btn-whatsapp" href="#" target="_blank">📲 ارسال نتیجه به واتساپ</a>
+            <br>
+            <button class="restart-btn" id="restartBtn">🔄 شروع مجدد</button>
+        </div>
+
+        <div class="footer">
+            💡 این پرسشنامه برای آگاهی‌بخشی طراحی شده و جایگزین تشخیص تخصصی نیست.
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==============================================
+    // ۲۸ سوال استاندارد GHQ-28 با زمینه زمانی "طی یک ماه گذشته"
+    // ==============================================
+    const questions = [
+        "طی یک ماه گذشته، آیا احساس می‌کنید کاملاً سالم و سرحال هستید؟",
+        "طی یک ماه گذشته، آیا احساس می‌کنید به یک مقوی نیاز دارید؟",
+        "طی یک ماه گذشته، آیا احساس خستگی و بی‌حالی می‌کنید؟",
+        "طی یک ماه گذشته، آیا احساس می‌کنید بیمار هستید؟",
+        "طی یک ماه گذشته، آیا سردرد دارید؟",
+        "طی یک ماه گذشته، آیا احساس فشار یا سنگینی در سر دارید؟",
+        "طی یک ماه گذشته، آیا دچار گرگرفتگی یا احساس سرما می‌شوید؟",
+        "طی یک ماه گذشته، آیا به خاطر نگرانی، خوابتان از دست رفته؟",
+        "طی یک ماه گذشته، آیا در ادامه خوابیدن پس از بیدارشدن مشکل دارید؟",
+        "طی یک ماه گذشته، آیا مدام احساس فشار روانی می‌کنید؟",
+        "طی یک ماه گذشته، آیا زودرنج و بداخلاق شده‌اید؟",
+        "طی یک ماه گذشته، آیا بی‌دلیل وحشت‌زده و هراسان می‌شوید؟",
+        "طی یک ماه گذشته، آیا احساس می‌کنید همه چیز روی سرتان خراب می‌شود؟",
+        "طی یک ماه گذشته، آیا همیشه احساس تنش و اضطراب دارید؟",
+        "طی یک ماه گذشته، آیا توانسته‌اید خود را سرگرم و مشغول نگه دارید؟",
+        "طی یک ماه گذشته، آیا انجام کارها برایتان طولانی‌تر از همیشه شده؟",
+        "طی یک ماه گذشته، آیا احساس می‌کنید کارها را به خوبی انجام می‌دهید؟",
+        "طی یک ماه گذشته، آیا از نحوه انجام مسئولیت‌هایتان راضی هستید؟",
+        "طی یک ماه گذشته، آیا احساس می‌کنید در امور نقش مفیدی دارید؟",
+        "طی یک ماه گذشته، آیا قادر به تصمیم‌گیری در مورد مسائل هستید؟",
+        "طی یک ماه گذشته، آیا می‌توانید از فعالیت‌های روزمره لذت ببرید؟",
+        "طی یک ماه گذشته، آیا خود را یک انسان بی‌ارزش می‌دانید؟",
+        "طی یک ماه گذشته، آیا احساس می‌کنید زندگی کاملاً ناامیدکننده است؟",
+        "طی یک ماه گذشته، آیا احساس می‌کنید زندگی ارزش زیستن ندارد؟",
+        "طی یک ماه گذشته، آیا به فکر آسیب رساندن به خود بوده‌اید؟",
+        "طی یک ماه گذشته، آیا به خاطر اعصاب ضعیف قادر به انجام کاری نیستید؟",
+        "طی یک ماه گذشته، آیا آرزو می‌کنید که مرده بودید و از همه چیز راحت می‌شدید؟",
+        "طی یک ماه گذشته، آیا فکر خودکشی مدام به ذهنتان می‌آید؟"
+    ];
+
+    const likertOptions = [
+        { value: 0, label: "🔹 کمتر از حد معمول" },
+        { value: 1, label: "🔸 مثل همیشه" },
+        { value: 2, label: "🔻 بیشتر از همیشه" },
+        { value: 3, label: "⭕ خیلی بیشتر از همیشه" }
+    ];
+
+    // ==============================================
+    // متغیرهای وضعیت
+    // ==============================================
+    let currentIndex = 0;
+    let answers = new Array(questions.length).fill(null);
+    let user = { name: '', phone: '' };
+
+    const startScreen = document.getElementById('startScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultBox = document.getElementById('resultBox');
+    const questionContainer = document.getElementById('questionContainer');
+    const progressFill = document.getElementById('progressFill');
+    const counterText = document.getElementById('counterText');
+    const finalScore = document.getElementById('finalScore');
+    const resultMessage = document.getElementById('resultMessage');
+    const whatsappLink = document.getElementById('whatsappLink');
+
+    // ==============================================
+    // توابع اصلی
+    // ==============================================
+    function updateProgress() {
+        const answered = answers.filter(a => a !== null).length;
+        const pct = (answered / questions.length) * 100;
+        progressFill.style.width = pct + '%';
+        counterText.innerText = answered + ' از ' + questions.length + ' سوال پاسخ داده شد';
+    }
+
+    function renderQuestion() {
+        const q = questions[currentIndex];
+        let optsHtml = '';
+        for (let opt of likertOptions) {
+            const checked = (answers[currentIndex] === opt.value) ? 'checked' : '';
+            optsHtml += `
+                <div class="option">
+                    <input type="radio" name="q" id="opt_${opt.value}" value="${opt.value}" ${checked}>
+                    <label for="opt_${opt.value}">${opt.label}</label>
+                </div>
+            `;
+        }
+        questionContainer.innerHTML = `
+            <div class="question-card">
+                <div class="question-text">${currentIndex+1}. ${q}</div>
+                <div class="options">${optsHtml}</div>
+            </div>
+        `;
+        // اتصال رویداد change برای حرکت خودکار
+        const radios = document.querySelectorAll('input[name="q"]');
+        radios.forEach(radio => {
+            radio.addEventListener('change', function(e) {
+                const val = parseInt(e.target.value);
+                answers[currentIndex] = val;
+                updateProgress();
+                // حرکت به سوال بعدی یا نمایش نتیجه
+                if (currentIndex + 1 < questions.length) {
+                    currentIndex++;
+                    renderQuestion();
+                } else {
+                    // همه سوالات پاسخ داده شده
+                    if (!answers.includes(null)) {
+                        showResult();
+                    }
+                }
+            });
+        });
+        updateProgress();
+    }
+
+    // ==============================================
+    // نمایش نتیجه با جملات مثبت و انگیزشی
+    // ==============================================
+    function showResult() {
+        // محاسبه نمره کل
+        let total = 0;
+        for (let a of answers) total += a;
+
+        // زیرگروه‌ها (برای اطلاعات بیشتر)
+        let sub = [0,0,0,0];
+        answers.forEach((a,i) => {
+            if (i < 7) sub[0] += a;
+            else if (i < 14) sub[1] += a;
+            else if (i < 21) sub[2] += a;
+            else sub[3] += a;
+        });
+
+        // تولید پیام مثبت و انگیزشی
+        let positiveMsg = '';
+        let motivationMsg = '';
+        let guidanceMsg = '';
+
+        if (total <= 23) {
+            positiveMsg = '🌟 سلامت روان شما در وضعیت عالی قرار دارد.';
+            motivationMsg = 'ذهن و بدنتان در هماهنگی و نشاط هستند. با همین روند خوب ادامه دهید!';
+            guidanceMsg = 'برای حفظ این وضعیت، هر روز چند دقیقه به کارهای لذت‌بخش بپردازید و شکرگزاری را تمرین کنید.';
+        } else if (total <= 30) {
+            positiveMsg = '🌱 نمره شما نشان‌دهنده تنش‌های قابل مدیریت است.';
+            motivationMsg = 'شما توانایی عبور از این مرحله را دارید. با چند تغییر کوچک، آرامش بیشتری را تجربه خواهید کرد.';
+            guidanceMsg = 'تمرینات تنفس عمیق، پیاده‌روی روزانه و صحبت با یک دوست صمیمی می‌تواند کمک‌کننده باشد.';
+        } else if (total <= 40) {
+            positiveMsg = '💪 شما شجاعت دارید و این گام اول برای تغییر است.';
+            motivationMsg = 'پریشانی روانی قابل توجه است، اما با حمایت درست، بهبودی کاملاً ممکن است.';
+            guidanceMsg = 'پیشنهاد می‌کنم با یک روانشناس سلامت مشورت کنید. جلسات روان‌درمانی می‌تواند کیفیت زندگی شما را ارتقا دهد.';
+        } else {
+            positiveMsg = '🌟 شما از تاریکی عبور کرده‌اید و الان بهترین زمان برای درخواست کمک است.';
+            motivationMsg = 'نمره شما در محدوده بالینی قرار دارد. این به معنای شکست نیست، بلکه فرصتی برای شروع یک مسیر تازه و حمایت‌شده است.';
+            guidanceMsg = 'توصیه فوری: لطفاً در اسرع وقت با یک متخصص سلامت روان تماس بگیرید. دکتر امیری و تیمش آماده همراهی شما هستند.';
+        }
+
+        // نمایش نتیجه
+        finalScore.textContent = total;
+        resultMessage.innerHTML = `
+            <div style="font-size:1.1rem; margin-bottom:8px;">${positiveMsg}</div>
+            <div style="color:#1d5a7a; font-weight:500;">${motivationMsg}</div>
+            <hr style="margin:12px 0; border-color:#d4e2ed;">
+            <div style="font-size:0.95rem;"><strong>🧭 راهنمایی:</strong> ${guidanceMsg}</div>
+            <div style="font-size:0.85rem; margin-top:12px; background:#e8f0f5; padding:10px; border-radius:20px;">
+                🔍 نمرات زیرگروه‌ها: جسمانی ${sub[0]} | اضطراب ${sub[1]} | اجتماعی ${sub[2]} | افسردگی ${sub[3]}
+            </div>
+            <div style="font-size:0.85rem; margin-top:8px; color:#3d6f8a;">
+                📋 پاسخ‌های شما بر اساس <strong>طی یک ماه گذشته</strong> ثبت شده است.
+            </div>
+        `;
+
+        // لینک واتساپ با اطلاعات کاربر
+        const phone = '989336996230';
+        const name = user.name || 'مراجع';
+        const msg = encodeURIComponent(
+            `سلام دکتر امیری\n\nنام: ${user.name}\nشماره: ${user.phone}\nنمره GHQ-28: ${total}\nزیرگروه‌ها: جسمانی ${sub[0]}، اضطراب ${sub[1]}، اجتماعی ${sub[2]}، افسردگی ${sub[3]}\n\n${positiveMsg}\n${motivationMsg}\n\nراهنمایی: ${guidanceMsg}`
+        );
+        whatsappLink.href = `https://wa.me/${phone}?text=${msg}`;
+
+        // پنهان کردن صفحه سوالات و نمایش نتیجه
+        quizScreen.style.display = 'none';
+        resultBox.style.display = 'block';
+    }
+
+    // ==============================================
+    // راهنمایی و مشاوره (دکمه‌های اختیاری)
+    // ==============================================
+    document.getElementById('guidanceBtn').addEventListener('click', function() {
+        if (answers.includes(null)) {
+            alert('لطفاً ابتدا به همه سوالات پاسخ دهید.');
+            return;
+        }
+        alert('🧭 درخواست راهنمایی شما ثبت شد. دکتر امیری پاسخ را به شماره شما ارسال می‌کنند.');
+    });
+
+    document.getElementById('consultBtn').addEventListener('click', function() {
+        if (answers.includes(null)) {
+            alert('لطفاً ابتدا به همه سوالات پاسخ دهید.');
+            return;
+        }
+        alert('🎯 درخواست مشاوره تخصصی ثبت شد. همکاران کلینیک برای هماهنگی نوبت با شما تماس می‌گیرند.');
+    });
+
+    // ==============================================
+    // شروع مجدد
+    // ==============================================
+    document.getElementById('restartBtn').addEventListener('click', function() {
+        location.reload();
+    });
+
+    // ==============================================
+    // شروع پرسشنامه (دکمه شروع)
+    // ==============================================
+    document.getElementById('startBtn').addEventListener('click', function() {
+        const name = document.getElementById('userName').value.trim();
+        const phone = document.getElementById('userPhone').value.trim();
+        if (!name || !phone) {
+            alert('لطفاً نام و شماره تماس خود را وارد کنید.');
+            return;
+        }
+        user = { name, phone };
+        // ذخیره در localStorage برای استفاده بعدی
+        localStorage.setItem('ghq_user', JSON.stringify(user));
+
+        startScreen.style.display = 'none';
+        quizScreen.style.display = 'block';
+        renderQuestion();
+    });
+
+    // ==============================================
+    // بازیابی اطلاعات ذخیره‌شده (در صورت وجود)
+    // ==============================================
+    const saved = localStorage.getItem('ghq_user');
+    if (saved) {
+        try {
+            const u = JSON.parse(saved);
+            if (u.name && u.phone) {
+                document.getElementById('userName').value = u.name;
+                document.getElementById('userPhone').value = u.phone;
+            }
+        } catch(e) {}
+    }
+</script>
+
+</body>
+</html>
